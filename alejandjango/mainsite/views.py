@@ -9,7 +9,10 @@ from mainsite.collection_pulls import get_collection_page, get_release_name, get
 def index(request):
     return HttpResponse("Hello this is an app test.")
 
+def about(request):
+    return render(request, "index.html")
 
+#initializes the collection view, default user is me but want to expand this so other people can use it.
 def gather_collection(request, username="alejandroid"):
     msg = "Welcome to {}'s collection".format(username)
     user = get_user_data(username)
@@ -29,4 +32,3 @@ def gather_collection(request, username="alejandroid"):
                      }
     return render(request, "collection.html",template_data )
 
-# Create your views here.
